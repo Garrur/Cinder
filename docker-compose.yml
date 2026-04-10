@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  ingest:
+    build:
+      context: ./packages/ingest
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3001
+      - DATA_DIR=/app/data
+      - ALLOWED_ORIGINS=*
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./packages/dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - ingest
+    restart: unless-stopped

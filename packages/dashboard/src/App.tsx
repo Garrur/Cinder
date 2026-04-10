@@ -1,6 +1,7 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Sidebar } from './components/layout/Sidebar';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { DashboardLayout } from './components/layout/DashboardLayout';
+import { LandingPage } from './pages/LandingPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { ErrorsPage } from './pages/ErrorsPage';
 import { ReplayPage } from './pages/ReplayPage';
@@ -10,18 +11,22 @@ import { SettingsPage } from './pages/SettingsPage';
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <div className="flex h-screen bg-cinder-bg text-cinder-text-1">
-        <Sidebar />
-        <div className="flex-1 ml-16 h-full flex flex-col">
-          <Routes>
-            <Route path="/" element={<OverviewPage />} />
-            <Route path="/errors" element={<ErrorsPage />} />
-            <Route path="/replay" element={<ReplayPage />} />
-            <Route path="/performance" element={<PerformancePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-          </Routes>
-        </div>
-      </div>
+      <Routes>
+        {/* Public Marketing Route */}
+        <Route path="/" element={<LandingPage />} />
+        
+        {/* Internal Dashboard Routes */}
+        <Route path="/dashboard" element={<DashboardLayout />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="errors" element={<ErrorsPage />} />
+          <Route path="replay" element={<ReplayPage />} />
+          <Route path="performance" element={<PerformancePage />} />
+          <Route path="settings" element={<SettingsPage />} />
+        </Route>
+        
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </BrowserRouter>
   );
 };

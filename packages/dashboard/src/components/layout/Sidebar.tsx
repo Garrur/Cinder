@@ -11,11 +11,11 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { to: '/', icon: LayoutDashboard, label: 'Overview', exact: true },
-  { to: '/errors', icon: Bug, label: 'Errors' },
-  { to: '/replay', icon: Play, label: 'Replay' },
-  { to: '/performance', icon: Gauge, label: 'Performance' },
-  { to: '/settings', icon: Settings, label: 'Settings' },
+  { to: '/dashboard', icon: LayoutDashboard, label: 'Overview', exact: true },
+  { to: '/dashboard/errors', icon: Bug, label: 'Errors' },
+  { to: '/dashboard/replay', icon: Play, label: 'Replay' },
+  { to: '/dashboard/performance', icon: Gauge, label: 'Performance' },
+  { to: '/dashboard/settings', icon: Settings, label: 'Settings' },
 ];
 
 export const Sidebar: React.FC = () => {

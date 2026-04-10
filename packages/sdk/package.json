@@ -10,6 +10,11 @@
       "import": "./dist/cinder-sdk.esm.js",
       "require": "./dist/cinder-sdk.cjs.js",
       "types": "./dist/index.d.ts"
+    },
+    "./react": {
+      "import": "./dist/cinder-sdk.esm.js",
+      "require": "./dist/cinder-sdk.cjs.js",
+      "types": "./dist/index.d.ts"
     }
   },
   "scripts": {
